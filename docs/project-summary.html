@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Northstar Project Summary</title>
+<style>body { margin:0; background:#e9e9e9; font-family:Arial,sans-serif; color:#222; }
+.header { background:#6c5ce7; color:white; padding:24px; }
+.header h1 { max-width:1000px; margin:0 auto; }
+.main { max-width:1000px; margin:20px auto 40px; }
+.card { background:white; border-radius:6px; padding:18px; margin:12px 0; }
+.stats { display:flex; gap:12px; flex-wrap:wrap; }
+.stat { background:#f6f6f6; border-left:4px solid #6c5ce7; padding:12px; min-width:180px; }
+table { border-collapse:collapse; width:100%; }
+th,td { border:1px solid #ddd; padding:8px; text-align:left; }
+th { background:#f1f1f1; }</style></head><body>
+<div class="header"><h1>Northstar Property Insurance - Project Summary</h1></div>
+<div class="main">
+<div class="card"><h2>At a glance</h2><div class="stats">
+<div class="stat"><strong>Source physical lines</strong><br>2077</div>
+<div class="stat"><strong>Design/SQL physical lines</strong><br>4341</div>
+<div class="stat"><strong>Seed users</strong><br>11</div>
+<div class="stat"><strong>Seed policies</strong><br>175</div>
+</div><p>Measured by <code>scripts\Generate-Summaries.ps1</code> on 2026-12-14 14:11:29 UTC.
+Source includes .pas and .dpr; the previous-scaffold archive is excluded.
+Seed cards show executed Firebird 3.0.11 results, not targets.</p></div>
+<div class="card"><h2>Technology stack</h2><table><tr><th>Layer</th><th>Technology</th><th>Notes</th></tr>
+<tr><td>Desktop</td><td>Delphi 7 / VCL</td><td>Historical target; not locally installed</td></tr>
+<tr><td>Data access</td><td>IBX / TIBDatabase</td><td>Direct two-tier database access</td></tr>
+<tr><td>Database</td><td>Firebird 1.5.6 target</td><td>Firebird 3.0.11 compatibility execution only</td></tr>
+<tr><td>Rules</td><td>Pascal units + stored procedures</td><td>Portable rules plus database trusted boundary</td></tr></table></div>
+<div class="card"><h2>Source size and largest files</h2><table><tr><th>Application/test source file</th><th>Physical lines</th></tr><tr><td>src/NsRules.pas</td><td>462</td></tr>
+<tr><td>ui/NsDesktop.pas</td><td>346</td></tr>
+<tr><td>src/NsDb.pas</td><td>310</td></tr>
+<tr><td>tests/TestRules.dpr</td><td>276</td></tr>
+<tr><td>src/NsCrypto.pas</td><td>257</td></tr>
+<tr><td>tests/TestCryptoMoney.dpr</td><td>146</td></tr>
+<tr><td>src/NsMoney.pas</td><td>110</td></tr>
+<tr><td>tests/NsTestKit.pas</td><td>91</td></tr>
+<tr><td>batch/NsBatch.dpr</td><td>59</td></tr>
+<tr><td>PropertyInsurance-Delphi7.dpr</td><td>20</td></tr></table>
+<h3>Design and markup files</h3><table><tr><th>Design/SQL/markup file</th><th>Physical lines</th></tr><tr><td>database/03-policy.sql</td><td>1001</td></tr>
+<tr><td>database/04-claims.sql</td><td>750</td></tr>
+<tr><td>database/06-support.sql</td><td>628</td></tr>
+<tr><td>database/02-core.sql</td><td>602</td></tr>
+<tr><td>database/07-batch.sql</td><td>423</td></tr>
+<tr><td>database/01-schema.sql</td><td>381</td></tr>
+<tr><td>database/05-billing.sql</td><td>381</td></tr>
+<tr><td>database/08-reference.sql</td><td>161</td></tr>
+<tr><td>config/northstar.ini</td><td>14</td></tr></table></div>
+<div class="card"><h2>Architecture</h2><p>VCL form -> TNsDatabase/IBX -> Firebird procedure -> constrained table/audit transaction</p>
+<table><tr><th>Area</th><th>Responsibility</th></tr>
+<tr><td>Customer/property/policy</td><td>Search, quote, bind, referral, endorsement, renewal, cancellation</td></tr>
+<tr><td>Claims</td><td>FNOL, reserves, payments, status, fraud, recovery</td></tr>
+<tr><td>Billing/reinsurance</td><td>Invoices, payments, refunds, commissions, treaties, cessions</td></tr>
+<tr><td>Operations</td><td>Dashboard, reports, documents, tasks, audit, batch logs</td></tr></table></div>
+<div class="card"><h2>Implemented surface and limitations</h2><p>Schema, procedures, seed, pure logic tests, VCL shell, IBX boundary,
+batch entry point, configuration, scripts and documentation are present. Delphi 7,
+IBX, VCL, Firebird 1.5, UI automation and Windows launch remain unverified.</p></div>
+<div class="card"><h2>Verification status</h2><ul>
+<li>Free Pascal 3.2.2 tests: <strong>157 checks passed</strong></li>
+<li>Firebird 3.0.11 SQL apply: <strong>passed</strong></li>
+<li>Isolated seed and restart/check: <strong>passed</strong></li>
+<li>Delphi 7 / VCL / IBX: <strong>Not run</strong></li>
+<li>Firebird 1.5.6: <strong>Not run</strong></li></ul></div>
+</div></body></html>
